@@ -31,7 +31,8 @@ public class GroupsHomeActivity extends AppCompatActivity {
             return insets;
         });
 
-        findViewById(R.id.nav_home).setOnClickListener(v -> openHome());
+        findViewById(R.id.nav_home).setOnClickListener(v ->
+                startActivity(new Intent(this, HomeFeedActivity.class)));
         findViewById(R.id.nav_profile).setOnClickListener(v ->
                 GroupNav.openTop(this, ProfileSettingsActivity.class));
 
@@ -47,12 +48,6 @@ public class GroupsHomeActivity extends AppCompatActivity {
 
         findViewById(R.id.button_new_group).setOnClickListener(v ->
                 startActivity(new Intent(this, NewGroupActivity.class)));
-    }
-
-    private void openHome() {
-        Intent intent = new Intent(this, GroupsHomeActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        startActivity(intent);
     }
 
     private void openGroup(String groupId) {

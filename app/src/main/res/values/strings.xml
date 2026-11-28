@@ -11,6 +11,16 @@
     <string name="tab_settle_up">Settle up</string>
     <string name="action_coming_soon">Coming soon</string>
 
+    <!-- 12 Home (activity feed across all groups) -->
+    <string name="home_feed_title">Home</string>
+    <string name="home_net_label">Your balance across all groups</string>
+    <string name="home_feed_section">Recent activity</string>
+    <string name="home_feed_empty">No activity yet — add an expense in a group to see it here.</string>
+    <string name="home_net_detail_owed">Across all your groups · people owe you</string>
+    <string name="home_net_detail_owe">Across all your groups · you owe people</string>
+    <string name="home_feed_row_fmt">%1$s · %2$s</string>
+    <string name="home_feed_detail_fmt">Paid by %1$s  •  %2$s</string>
+
     <!-- 01 Sign in -->
     <string name="sign_in_logo">Tally</string>
     <string name="sign_in_tagline">One shared record of what the group spent.</string>

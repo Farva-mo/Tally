@@ -61,11 +61,8 @@ public class NewGroupActivity extends AppCompatActivity {
         findViewById(R.id.nav_profile).setOnClickListener(v ->
                 GroupNav.openTop(this, ProfileSettingsActivity.class));
 
-        findViewById(R.id.nav_home).setOnClickListener(v -> {
-            Intent intent = new Intent(this, GroupsHomeActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(intent);
-        });
+        findViewById(R.id.nav_home).setOnClickListener(v ->
+                startActivity(new Intent(this, HomeFeedActivity.class)));
 
         MaterialButtonToggleGroup toggle = findViewById(R.id.toggle_mode);
         toggle.addOnButtonCheckedListener((group, checkedId, isChecked) -> {

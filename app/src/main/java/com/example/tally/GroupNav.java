@@ -22,7 +22,7 @@ final class GroupNav {
         activity.findViewById(R.id.button_back).setOnClickListener(v ->
                 openTop(activity, GroupsHomeActivity.class));
         activity.findViewById(R.id.nav_home).setOnClickListener(v ->
-                openTop(activity, GroupsHomeActivity.class));
+                openTop(activity, HomeFeedActivity.class));
         activity.findViewById(R.id.nav_groups).setOnClickListener(v ->
                 openTop(activity, GroupsHomeActivity.class));
 

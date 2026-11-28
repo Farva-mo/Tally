@@ -53,7 +53,7 @@ public class JoinedEmptyStateActivity extends AppCompatActivity {
         findViewById(R.id.nav_groups).setOnClickListener(v ->
                 GroupNav.openTop(this, GroupsHomeActivity.class));
         findViewById(R.id.nav_home).setOnClickListener(v ->
-                GroupNav.openTop(this, GroupsHomeActivity.class));
+                GroupNav.openTop(this, HomeFeedActivity.class));
         findViewById(R.id.nav_profile).setOnClickListener(v ->
                 GroupNav.openTop(this, ProfileSettingsActivity.class));
     }

@@ -29,6 +29,9 @@
             android:name=".GroupsHomeActivity"
             android:exported="false" />
         <activity
+            android:name=".HomeFeedActivity"
+            android:exported="false" />
+        <activity
             android:name=".NewGroupActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
