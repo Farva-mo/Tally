@@ -42,6 +42,18 @@ public class HomeFeedActivity extends AppCompatActivity {
         findViewById(R.id.nav_profile).setOnClickListener(v ->
                 GroupNav.openTop(this, ProfileSettingsActivity.class));
 
+        refresh();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Re-read expenses every time this screen becomes visible -- adding one and coming
+        // back here (without recreating the Activity) must show it immediately.
+        refresh();
+    }
+
+    private void refresh() {
         List<Expense> allExpenses = ExpenseStore.list(this);
         bindNetBalance(allExpenses);
         bindFeed(allExpenses);

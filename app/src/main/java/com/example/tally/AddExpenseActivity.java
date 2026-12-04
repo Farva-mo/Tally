@@ -8,6 +8,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -25,6 +26,10 @@ public class AddExpenseActivity extends AppCompatActivity {
     private static final String KEY_AMOUNT_ERROR = "amount_error";
     private static final String KEY_DESCRIPTION_ERROR = "description_error";
     private static final String KEY_SPLIT_WARNING = "split_warning";
+    private static final String KEY_PAID_BY_INDEX = "paid_by_index";
+
+    private static final String[] PAYERS = {"You", "Ethan", "Mohammad", "Jordan", "Priya"};
+    private int paidByIndex = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,7 +58,20 @@ public class AddExpenseActivity extends AppCompatActivity {
                 splitWarning.setText(splitWarningText);
                 splitWarning.setVisibility(View.VISIBLE);
             }
+            paidByIndex = savedInstanceState.getInt(KEY_PAID_BY_INDEX, 0);
         }
+
+        TextView paidByValue = findViewById(R.id.text_paid_by_value);
+        paidByValue.setText(PAYERS[paidByIndex]);
+        findViewById(R.id.card_paid_by).setOnClickListener(v ->
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.label_paid_by)
+                        .setSingleChoiceItems(PAYERS, paidByIndex, (dialog, which) -> {
+                            paidByIndex = which;
+                            paidByValue.setText(PAYERS[which]);
+                            dialog.dismiss();
+                        })
+                        .show());
 
         CheckBox[] splitMembers = {
                 findViewById(R.id.check_you),
@@ -118,7 +136,8 @@ public class AddExpenseActivity extends AppCompatActivity {
             if (splitMembers[2].isChecked()) members.add("Mohammad");
             if (splitMembers[3].isChecked()) members.add("Jordan");
             if (splitMembers[4].isChecked()) members.add("Priya");
-            Expense expense = Expense.create(groupId, description, amount, "You", members, "Other");
+            Expense expense = Expense.create(groupId, description, amount,
+                    PAYERS[paidByIndex], members, "Other");
             ExpenseStore.save(this, expense);
 
             Toast.makeText(this, R.string.snackbar_expense_added, Toast.LENGTH_SHORT).show();
@@ -141,5 +160,6 @@ public class AddExpenseActivity extends AppCompatActivity {
         if (splitWarning.getVisibility() == View.VISIBLE) {
             outState.putString(KEY_SPLIT_WARNING, splitWarning.getText().toString());
         }
+        outState.putInt(KEY_PAID_BY_INDEX, paidByIndex);
     }
 }

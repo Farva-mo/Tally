@@ -82,6 +82,7 @@
     <string name="sample_initials">AL</string>
     <string name="sample_total_owed">$86.50</string>
     <string name="sample_total_owe">$24.00</string>
+    <string name="group_expense_count_fmt">%1$d expenses</string>
     <string name="sample_group_1_meta">5 members · 12 expenses</string>
     <string name="sample_group_1_balance">+$62.50</string>
     <string name="sample_group_2_name">Apt 402 utilities</string>
@@ -209,6 +210,7 @@
     <string name="settle_headline">3 payments clear everything</string>
     <string name="settle_subtitle">Seven open debts between five people, reduced to the fewest transfers. Nobody pays through a middleman.</string>
     <string name="payments_to_make">Payments to make</string>
+    <string name="settle_up_empty">Everyone\'s settled up — no payments needed.</string>
     <string name="payment_route_fmt">%1$s  →  %2$s</string>
     <string name="payment_route_1">Ethan B.  →  You</string>
     <string name="payment_route_2">Mohammad A.  →  You</string>

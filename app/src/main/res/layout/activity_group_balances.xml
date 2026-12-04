@@ -207,7 +207,7 @@
                         android:textSize="12sp" />
 
                     <TextView
-                        android:id="@+id/text_balance_ethan"
+                        android:id="@+id/text_net_balance_big"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -217,7 +217,7 @@
                         android:textStyle="bold" />
 
                     <TextView
-                        android:id="@+id/text_balance_mohammad"
+                        android:id="@+id/text_net_balance_subtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -228,7 +228,6 @@
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
-                android:id="@+id/text_balance_jordan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
@@ -264,7 +263,7 @@
                     android:textSize="15sp" />
 
                 <TextView
-                    android:id="@+id/text_balance_priya"
+                    android:id="@+id/text_member_balance_ethan"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/sample_owes_ethan"
@@ -305,6 +304,7 @@
                     android:textSize="15sp" />
 
                 <TextView
+                    android:id="@+id/text_member_balance_mohammad"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/sample_owes_mohammad"
@@ -345,6 +345,7 @@
                     android:textSize="15sp" />
 
                 <TextView
+                    android:id="@+id/text_member_balance_jordan"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/sample_owed_jordan"
@@ -385,6 +386,7 @@
                     android:textSize="15sp" />
 
                 <TextView
+                    android:id="@+id/text_member_balance_priya"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settled"

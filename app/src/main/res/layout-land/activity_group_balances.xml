@@ -20,16 +20,31 @@
         android:paddingEnd="20dp"
         android:paddingBottom="12dp">
 
-        <TextView
+        <LinearLayout
             android:id="@+id/button_back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:minHeight="40dp"
             android:gravity="center_vertical"
-            android:text="@string/landscape_back_cocoa_beach"
-            android:textColor="@color/tally_text_secondary"
-            android:textSize="13sp" />
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/header_back"
+                android:textColor="@color/tally_text_secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/text_group_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="@string/group_name_cocoa_beach"
+                android:textColor="@color/tally_text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="0dp"
@@ -206,6 +221,7 @@
                     android:textSize="13sp" />
 
                 <TextView
+                    android:id="@+id/text_member_balance_you"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/balance_signed_you"
@@ -233,6 +249,7 @@
                     android:textSize="13sp" />
 
                 <TextView
+                    android:id="@+id/text_member_balance_ethan"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/balance_signed_ethan"
@@ -260,6 +277,7 @@
                     android:textSize="13sp" />
 
                 <TextView
+                    android:id="@+id/text_member_balance_mohammad"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/balance_signed_mohammad"
@@ -287,6 +305,7 @@
                     android:textSize="13sp" />
 
                 <TextView
+                    android:id="@+id/text_member_balance_jordan"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/balance_signed_jordan"
@@ -314,6 +333,7 @@
                     android:textSize="13sp" />
 
                 <TextView
+                    android:id="@+id/text_member_balance_priya"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/split_amount_zero"
@@ -348,103 +368,11 @@
                 android:textColor="@color/tally_text_tertiary"
                 android:textSize="10sp" />
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Tally.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingStart="14dp"
-                    android:paddingTop="11dp"
-                    android:paddingEnd="14dp"
-                    android:paddingBottom="11dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/payment_route_1"
-                        android:textColor="@color/tally_text_primary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/payment_amount_38"
-                        android:textColor="@color/tally_primary"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Tally.Card"
+            <LinearLayout
+                android:id="@+id/layout_group_payment_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingStart="14dp"
-                    android:paddingTop="11dp"
-                    android:paddingEnd="14dp"
-                    android:paddingBottom="11dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/payment_route_2"
-                        android:textColor="@color/tally_text_primary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/payment_amount_24_50"
-                        android:textColor="@color/tally_primary"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Tally.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingStart="14dp"
-                    android:paddingTop="11dp"
-                    android:paddingEnd="14dp"
-                    android:paddingBottom="11dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/payment_route_3"
-                        android:textColor="@color/tally_text_primary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/payment_amount_12"
-                        android:textColor="@color/tally_primary"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                android:orientation="vertical" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_mark_all_settled"

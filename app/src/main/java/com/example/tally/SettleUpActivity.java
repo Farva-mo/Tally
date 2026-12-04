@@ -1,11 +1,11 @@
 package com.example.tally;
 
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-
-import com.google.android.material.card.MaterialCardView;
 
 import java.util.List;
 import java.util.Locale;
@@ -17,9 +17,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 /**
- * 07 - Settle up. Layout only for now, no navigation wired up yet.
+ * 07 - Settle up. Shows the minimal set of payments that clears every balance in the group.
  */
 public class SettleUpActivity extends AppCompatActivity {
+
+    private String groupId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,43 +39,52 @@ public class SettleUpActivity extends AppCompatActivity {
         findViewById(R.id.button_history).setOnClickListener(v ->
                 GroupNav.openTop(this, ExpenseHistoryActivity.class));
 
-        String groupId = getIntent().getStringExtra(Extras.GROUP_ID);
+        groupId = getIntent().getStringExtra(Extras.GROUP_ID);
         if (groupId == null) groupId = "cocoa-beach";
-        List<Expense> expenses = ExpenseStore.listForGroup(this, groupId);
-        List<BalanceCalculator.Settlement> settlements = BalanceCalculator.settlements(expenses);
-        bindPaymentCard(R.id.card_payment_2, R.id.text_payment_route_2,
-                R.id.text_payment_amount_2, R.id.button_mark_settled_2, settlements, 1);
-        bindPaymentCard(R.id.card_payment_3, R.id.text_payment_route_3,
-                R.id.text_payment_amount_3, R.id.button_mark_settled_3, settlements, 2);
-        if (!settlements.isEmpty()) {
-            bindPaymentCard(R.id.card_payment_1, R.id.text_payment_route_1,
-                    R.id.text_payment_amount_1, R.id.button_mark_settled_1, settlements, 0);
-        } else {
-            View firstCard = (View) findViewById(R.id.button_mark_settled_1).getParent().getParent();
-            firstCard.setVisibility(View.GONE);
-        }
-        if (settlements.size() > 1) {
-            findViewById(R.id.card_payment_2).setVisibility(View.VISIBLE);
-        }
-        if (settlements.size() > 2) {
-            findViewById(R.id.card_payment_3).setVisibility(View.VISIBLE);
-        }
+        refresh();
     }
 
-    private void bindPaymentCard(Integer cardId, int routeId, int amountId, int buttonId,
-                                 List<BalanceCalculator.Settlement> settlements, int index) {
-        if (index >= settlements.size()) {
-            if (cardId != null) findViewById(cardId).setVisibility(View.GONE);
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Re-read settlements every time this screen becomes visible -- adding an expense and
+        // coming back here (without recreating the Activity) must show it immediately.
+        refresh();
+    }
+
+    private void refresh() {
+        List<Expense> expenses = ExpenseStore.listForGroup(this, groupId);
+        List<BalanceCalculator.Settlement> settlements = BalanceCalculator.settlements(expenses);
+        bindPayments(settlements);
+    }
+
+    /** Builds one card per real settlement -- no fixed limit on how many can show. */
+    private void bindPayments(List<BalanceCalculator.Settlement> settlements) {
+        LinearLayout container = findViewById(R.id.layout_payment_container);
+        if (container == null) return;
+        container.removeAllViews();
+
+        if (settlements.isEmpty()) {
+            TextView empty = new TextView(this);
+            empty.setText(R.string.settle_up_empty);
+            empty.setTextColor(getColor(R.color.tally_text_secondary));
+            empty.setPadding(0, 24, 0, 24);
+            container.addView(empty);
             return;
         }
-        BalanceCalculator.Settlement settlement = settlements.get(index);
-        TextView route = findViewById(routeId);
-        TextView amount = findViewById(amountId);
-        route.setText(settlement.from + " pays " + settlement.to);
-        amount.setText(String.format(Locale.US, "$%.2f", settlement.amountCents / 100.0));
-        findViewById(buttonId).setOnClickListener(v -> {
-            findViewById(cardId != null ? cardId : R.id.button_mark_settled_1).setVisibility(View.GONE);
-            Toast.makeText(this, "Marked as settled", Toast.LENGTH_SHORT).show();
-        });
+
+        LayoutInflater inflater = LayoutInflater.from(this);
+        for (BalanceCalculator.Settlement settlement : settlements) {
+            View card = inflater.inflate(R.layout.item_settle_payment, container, false);
+            TextView route = card.findViewById(R.id.text_payment_route);
+            TextView amount = card.findViewById(R.id.text_payment_amount);
+            route.setText(settlement.from + " pays " + settlement.to);
+            amount.setText(String.format(Locale.US, "$%.2f", settlement.amountCents / 100.0));
+            card.findViewById(R.id.button_mark_settled).setOnClickListener(v -> {
+                card.setVisibility(View.GONE);
+                Toast.makeText(this, "Marked as settled", Toast.LENGTH_SHORT).show();
+            });
+            container.addView(card);
+        }
     }
 }

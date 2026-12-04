@@ -5,7 +5,6 @@ import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -16,9 +15,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 /**
- * 08 - Expense history. Layout only for now, no navigation wired up yet.
+ * 08 - Expense history. Shows every stored expense for the group, newest activity first.
  */
 public class ExpenseHistoryActivity extends AppCompatActivity {
+
+    private String groupId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,29 +33,9 @@ public class ExpenseHistoryActivity extends AppCompatActivity {
         });
 
         GroupNav.bind(this);
-        String groupId = getIntent().getStringExtra(Extras.GROUP_ID);
+        groupId = getIntent().getStringExtra(Extras.GROUP_ID);
         if (groupId == null) groupId = "cocoa-beach";
-        List<Expense> expenses = ExpenseStore.listForGroup(this, groupId);
-        LinearLayout container = findViewById(R.id.layout_expense_container);
-        if (container != null) {
-            container.removeAllViews();
-            if (expenses.isEmpty()) {
-                TextView empty = new TextView(this);
-                empty.setText("No expenses yet");
-                empty.setGravity(Gravity.CENTER);
-                empty.setPadding(0, 32, 0, 32);
-                container.addView(empty);
-            } else {
-                for (Expense expense : expenses) {
-                    TextView row = new TextView(this);
-                    row.setText(String.format(Locale.US, "%s\nPaid by %s  •  $%.2f",
-                            expense.description, expense.paidBy, expense.amountCents / 100.0));
-                    row.setPadding(24, 24, 24, 24);
-                    row.setTextColor(getColor(R.color.tally_text_primary));
-                    container.addView(row);
-                }
-            }
-        }
+
         TextView clear = findViewById(R.id.chip_clear);
         if (clear != null) clear.setOnClickListener(v ->
                 android.widget.Toast.makeText(this, "Filters cleared", android.widget.Toast.LENGTH_SHORT).show());
@@ -64,5 +45,43 @@ public class ExpenseHistoryActivity extends AppCompatActivity {
         TextView category = findViewById(R.id.chip_category);
         if (category != null) category.setOnClickListener(v ->
                 android.widget.Toast.makeText(this, "Showing saved expenses", android.widget.Toast.LENGTH_SHORT).show());
+
+        refresh();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Re-read the list every time this screen becomes visible -- adding an expense and
+        // coming back here (without recreating the Activity) must show it immediately.
+        refresh();
+    }
+
+    private void refresh() {
+        Group group = GroupStore.get(this, groupId);
+        TextView title = findViewById(R.id.text_group_title);
+        if (title != null && group != null) {
+            title.setText(group.name);
+        }
+        List<Expense> expenses = ExpenseStore.listForGroup(this, groupId);
+        LinearLayout container = findViewById(R.id.layout_expense_container);
+        if (container == null) return;
+        container.removeAllViews();
+        if (expenses.isEmpty()) {
+            TextView empty = new TextView(this);
+            empty.setText("No expenses yet");
+            empty.setGravity(Gravity.CENTER);
+            empty.setPadding(0, 32, 0, 32);
+            container.addView(empty);
+        } else {
+            for (Expense expense : expenses) {
+                TextView row = new TextView(this);
+                row.setText(String.format(Locale.US, "%s\nPaid by %s  •  $%.2f",
+                        expense.description, expense.paidBy, expense.amountCents / 100.0));
+                row.setPadding(24, 24, 24, 24);
+                row.setTextColor(getColor(R.color.tally_text_primary));
+                container.addView(row);
+            }
+        }
     }
 }
